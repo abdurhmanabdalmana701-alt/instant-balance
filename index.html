@@ -440,7 +440,7 @@
       align-items: baseline;
       padding: 8px 8px;
       border-bottom: 1px dashed #e2e8f0;
-      gap: 12px;
+      gap: 10px;
     }
 
     .report-branch-row:last-of-type {
@@ -453,19 +453,37 @@
     }
 
     .branch-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
       flex: 1;
+      min-width: 0;
     }
 
     .branch-name {
       font-size: 0.95rem;
       font-weight: 600;
       color: #1e293b;
+      flex-shrink: 0;
     }
 
     .branch-meta {
       font-size: 0.8rem;
       color: #64748b;
-      margin-right: 6px;
+      flex-shrink: 0;
+    }
+
+    .balance-line-note {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 1px 7px;
+      border-radius: 4px;
+      direction: rtl;
+      unicode-bidi: isolate;
+      word-break: break-word;
     }
 
     .branch-balances {
@@ -473,7 +491,8 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 2px;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .balance-line {
@@ -481,7 +500,15 @@
       font-weight: 700;
       color: #0f172a;
       white-space: nowrap;
+      direction: rtl;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .balance-num-ltr {
       direction: ltr;
+      unicode-bidi: isolate;
     }
 
     .balance-line.negative-amount {
@@ -497,16 +524,7 @@
       border: 1px solid var(--danger-border);
       padding: 0 5px;
       border-radius: 4px;
-      margin-right: 4px;
-      direction: rtl;
-    }
-
-    .balance-line-note {
-      font-size: 0.78rem;
-      font-weight: 400;
-      color: #64748b;
-      margin-left: 6px;
-      direction: rtl;
+      white-space: nowrap;
     }
 
     .row-actions {
@@ -1377,6 +1395,7 @@
               <div class="report-branch-row ${isNegative ? 'negative-row' : ''}">
                 <div class="branch-info">
                   <span class="branch-name">${escapeHtml(record.subAccount)}</span>
+                  ${balance.note ? `<span class="balance-line-note">(${escapeHtml(balance.note)})</span>` : ''}
                   ${metaText ? `<span class="branch-meta">${metaText}</span>` : ''}
                   <span class="row-actions">
                     <button type="button" class="edit-link" onclick="editRecord('${record.id}')">تعديل</button>
@@ -1386,8 +1405,8 @@
                 <div class="branch-balances">
                   <div class="balance-line ${isNegative ? 'negative-amount' : ''}">
                     ${isNegative ? `<span class="reverse-badge">رصيد عكسي</span>` : ''}
-                    ${balance.note ? `<span class="balance-line-note">(${escapeHtml(balance.note)})</span>` : ''}
-                    <span>${formatNumber(balance.amount)} ${escapeHtml(curr)}</span>
+                    <span class="balance-num-ltr">${formatNumber(balance.amount)}</span>
+                    <span>${escapeHtml(curr)}</span>
                   </div>
                 </div>
               </div>
