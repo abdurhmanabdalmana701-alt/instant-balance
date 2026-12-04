@@ -20,7 +20,14 @@
       --accent: #2563eb;
       --accent-hover: #1d4ed8;
       --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
       --success: #16a34a;
+      --subtotal-bg: #eff6ff;
+      --subtotal-border: #93c5fd;
+      --subtotal-text: #1e3a8a;
+      --grand-bg: #0f172a;
+      --grand-text: #ffffff;
     }
 
     * {
@@ -349,14 +356,15 @@
     .report-paper {
       background: #ffffff;
       border: 1px solid #cbd5e1;
-      border-radius: 6px;
+      border-radius: 8px;
       padding: 24px 20px;
       color: #0f172a;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
     }
 
     .report-paper-header {
       text-align: center;
-      border-bottom: 2px solid #0f172a;
+      border-bottom: 2px solid #1e3a8a;
       padding-bottom: 12px;
       margin-bottom: 20px;
     }
@@ -371,7 +379,7 @@
     .report-paper-title {
       font-size: 1.05rem;
       font-weight: 700;
-      color: #1e293b;
+      color: #1d4ed8;
       margin-bottom: 4px;
     }
 
@@ -385,9 +393,12 @@
     }
 
     .report-category-header {
-      border-bottom: 1.5px solid #334155;
-      padding-bottom: 4px;
-      margin-bottom: 8px;
+      background: #f1f5f9;
+      border-right: 4px solid #2563eb;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 6px 10px;
+      margin-bottom: 6px;
+      border-radius: 4px 0 0 4px;
     }
 
     .report-category-title {
@@ -399,28 +410,46 @@
     .report-category-subtotal {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      padding: 7px 6px;
-      margin-top: 2px;
-      border-top: 1px solid #94a3b8;
-      background: #f8fafc;
-      font-size: 0.9rem;
+      align-items: center;
+      padding: 8px 10px;
+      margin-top: 4px;
+      border-top: 1.5px solid var(--subtotal-border);
+      border-bottom: 1.5px solid var(--subtotal-border);
+      background: var(--subtotal-bg);
+      color: var(--subtotal-text);
+      font-size: 0.92rem;
       font-weight: 700;
-      color: #0f172a;
+      border-radius: 4px;
       gap: 8px;
+    }
+
+    .report-category-subtotal.negative-subtotal {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .subtotal-value {
+      direction: ltr;
+      white-space: nowrap;
     }
 
     .report-branch-row {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      padding: 7px 6px;
+      padding: 8px 8px;
       border-bottom: 1px dashed #e2e8f0;
       gap: 12px;
     }
 
-    .report-branch-row:last-child {
+    .report-branch-row:last-of-type {
       border-bottom: none;
+    }
+
+    .report-branch-row.negative-row {
+      background-color: var(--danger-bg);
+      border-radius: 4px;
     }
 
     .branch-info {
@@ -452,6 +481,24 @@
       font-weight: 700;
       color: #0f172a;
       white-space: nowrap;
+      direction: ltr;
+    }
+
+    .balance-line.negative-amount {
+      color: var(--danger);
+    }
+
+    .reverse-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--danger);
+      background: #fee2e2;
+      border: 1px solid var(--danger-border);
+      padding: 0 5px;
+      border-radius: 4px;
+      margin-right: 4px;
+      direction: rtl;
     }
 
     .balance-line-note {
@@ -459,6 +506,14 @@
       font-weight: 400;
       color: #64748b;
       margin-left: 6px;
+      direction: rtl;
+    }
+
+    .row-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-right: 8px;
     }
 
     .edit-link {
@@ -468,20 +523,43 @@
       border: none;
       cursor: pointer;
       text-decoration: underline;
-      margin-right: 8px;
       padding: 0;
+      font-weight: 600;
+    }
+
+    .delete-link {
+      font-size: 0.78rem;
+      color: var(--danger);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 0;
+      font-weight: 600;
     }
 
     .report-totals {
       margin-top: 20px;
-      padding-top: 12px;
-      border-top: 2px solid #0f172a;
+      padding: 12px 14px;
+      background: var(--grand-bg);
+      color: var(--grand-text);
+      border-radius: 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
       font-size: 1rem;
       font-weight: 700;
+    }
+
+    .report-totals.negative-grand {
+      background: #991b1b;
+      color: #ffffff;
+    }
+
+    .grand-value {
+      direction: ltr;
+      white-space: nowrap;
     }
 
     /* In-Transit Trailers Section inside YER Report Paper */
@@ -495,21 +573,24 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1.5px solid #334155;
-      padding-bottom: 4px;
+      background: #fffbeb;
+      border-right: 4px solid #d97706;
+      border-bottom: 1px solid #fcd34d;
+      padding: 6px 10px;
       margin-bottom: 8px;
+      border-radius: 4px 0 0 4px;
     }
 
     .report-trailers-title {
       font-size: 0.98rem;
       font-weight: 700;
-      color: #0f172a;
+      color: #92400e;
     }
 
     .report-trailers-count {
       font-size: 0.82rem;
-      font-weight: 600;
-      color: #475569;
+      font-weight: 700;
+      color: #92400e;
     }
 
     .report-trailer-row {
@@ -568,11 +649,15 @@
 
     /* Print Styles */
     @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
       body {
         background: #fff;
         padding: 0;
       }
-      .navbar, .report-toolbar, .edit-link, .backup-bar, #inputView, #trailersView {
+      .navbar, .report-toolbar, .row-actions, .backup-bar, #inputView, #trailersView {
         display: none !important;
       }
       .container {
@@ -585,6 +670,7 @@
       }
       .report-paper {
         border: none;
+        box-shadow: none;
         padding: 0;
         page-break-after: always;
         break-after: page;
@@ -592,9 +678,6 @@
       .report-paper:last-child {
         page-break-after: auto;
         break-after: auto;
-      }
-      .report-category-subtotal {
-        background: transparent;
       }
     }
   </style>
@@ -657,7 +740,7 @@
         <!-- 5. Multi-currency Balance Blocks -->
         <div class="form-group">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <label style="margin:0;">الأرصدة حسب العملة</label>
+            <label style="margin:0;">الأرصدة حسب العملة <span style="font-weight:400; color:var(--muted); font-size:0.8rem;">(استخدم علامة - للرصيد العكسي/السالب)</span></label>
             <button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.8rem;" onclick="openModal('currency')">+ عملة جديدة</button>
           </div>
           <div id="currencyBlocksContainer"></div>
@@ -926,7 +1009,7 @@
         </div>
         <div class="currency-grid">
           <select class="curr-select">${currencyOptions}</select>
-          <input type="number" step="any" class="curr-amount" placeholder="المبلغ (الرصيد)" value="${amountVal}" />
+          <input type="number" step="any" class="curr-amount" placeholder="المبلغ (أو - للرصيد العكسي)" value="${amountVal}" />
         </div>
         <input type="text" class="curr-note" placeholder="ملاحظة خاصة بهذا الرصيد (اختياري)" value="${escapeHtml(noteVal)}" />
       `;
@@ -1035,6 +1118,28 @@
       container.innerHTML = '';
       record.balances.forEach(b => addCurrencyBlock(b));
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteRecord(recordId, currency) {
+      const recordIndex = state.records.findIndex(r => r.id === recordId);
+      if (recordIndex === -1) return;
+
+      const record = state.records[recordIndex];
+      const hasMultipleCurrencies = record.balances.length > 1;
+
+      const confirmMsg = hasMultipleCurrencies
+        ? `هل تريد حذف سجل (${record.subAccount}) بالكامل بجميع عملاته؟
+
+اضغط "موافق" لحذف السجل بالكامل.`
+        : `هل أنت متأكد من حذف سجل "${record.subAccount}" نهائياً؟`;
+
+      if (!confirm(confirmMsg)) return;
+
+      state.records.splice(recordIndex, 1);
+      saveState();
+      updateSubAccountSuggestions();
+      renderReport();
+      showToast('تم حذف السجل بالكامل');
     }
 
     /* ================= IN-TRANSIT TRAILERS LOGIC ================= */
@@ -1263,19 +1368,24 @@
           grandTotal += typeSubtotal;
 
           const rowsHtml = itemsForType.map(({ record, balance }) => {
+            const isNegative = balance.amount < 0;
             const companyTag = companyFilter === 'ALL' ? `[${escapeHtml(record.company)}]` : '';
             const dateTag = record.updatedAt ? `تاريخ: ${escapeHtml(record.updatedAt)}` : '';
             const metaText = [companyTag, dateTag].filter(Boolean).join(' • ');
 
             return `
-              <div class="report-branch-row">
+              <div class="report-branch-row ${isNegative ? 'negative-row' : ''}">
                 <div class="branch-info">
                   <span class="branch-name">${escapeHtml(record.subAccount)}</span>
                   ${metaText ? `<span class="branch-meta">${metaText}</span>` : ''}
-                  <button type="button" class="edit-link" onclick="editRecord('${record.id}')">تعديل</button>
+                  <span class="row-actions">
+                    <button type="button" class="edit-link" onclick="editRecord('${record.id}')">تعديل</button>
+                    <button type="button" class="delete-link" onclick="deleteRecord('${record.id}', '${escapeHtml(curr)}')">حذف</button>
+                  </span>
                 </div>
                 <div class="branch-balances">
-                  <div class="balance-line">
+                  <div class="balance-line ${isNegative ? 'negative-amount' : ''}">
+                    ${isNegative ? `<span class="reverse-badge">رصيد عكسي</span>` : ''}
                     ${balance.note ? `<span class="balance-line-note">(${escapeHtml(balance.note)})</span>` : ''}
                     <span>${formatNumber(balance.amount)} ${escapeHtml(curr)}</span>
                   </div>
@@ -1284,15 +1394,17 @@
             `;
           }).join('');
 
+          const isSubtotalNegative = typeSubtotal < 0;
+
           sectionsHtml += `
             <div class="report-category">
               <div class="report-category-header">
                 <div class="report-category-title">${escapeHtml(type)}</div>
               </div>
               ${rowsHtml}
-              <div class="report-category-subtotal">
-                <span>إجمالي ${escapeHtml(type)}</span>
-                <span>${formatNumber(typeSubtotal)} ${escapeHtml(curr)}</span>
+              <div class="report-category-subtotal ${isSubtotalNegative ? 'negative-subtotal' : ''}">
+                <span>إجمالي ${escapeHtml(type)} ${isSubtotalNegative ? '(رصيد عكسي)' : ''}</span>
+                <span class="subtotal-value">${formatNumber(typeSubtotal)} ${escapeHtml(curr)}</span>
               </div>
             </div>
           `;
@@ -1312,6 +1424,7 @@
             </div>
           `;
         } else {
+          const isGrandNegative = grandTotal < 0;
           pagesHtml += `
             <div class="report-paper">
               <div class="report-paper-header">
@@ -1321,9 +1434,9 @@
               </div>
               ${sectionsHtml}
               ${hasItemsForCurrency ? `
-                <div class="report-totals">
-                  <span>الإجمالي العام (${escapeHtml(curr)}):</span>
-                  <span>${formatNumber(grandTotal)} ${escapeHtml(curr)}</span>
+                <div class="report-totals ${isGrandNegative ? 'negative-grand' : ''}">
+                  <span>الإجمالي العام (${escapeHtml(curr)}) ${isGrandNegative ? '— عكسي' : ''}:</span>
+                  <span class="grand-value">${formatNumber(grandTotal)} ${escapeHtml(curr)}</span>
                 </div>
               ` : ''}
               ${trailersHtml}
